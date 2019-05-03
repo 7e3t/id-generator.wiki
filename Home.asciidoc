@@ -1,0 +1,65 @@
+Welcome to the id-generator wiki!
+
+this id-generator wont generate any duplicate id.
+you can even pass an DataSourceInfo object to IdGenerator object to analyze database too.
+
+DataSourceInfo dataSourceInfo = new DataSourceInfo(dataSource, "table_name", "id_col");
+IdGenerator idGenerator = new IdGenerator(idGeneratorAlgorithm, dataSourceInfo);
+
+you need to specify a format to IdGenerator object to generate id by using it.
+
+you can learn more about write format below.
+
+format elements:
+
+d = decimal
+l = lowercase letter
+L = uppercase letter
+c = all letters
+s = your strings
+? = all
+{some string} = "some string"
+[dl] = d + l
+[dL] = d + L
+[dc] = d + c
+[ds] = d + s
+[dsl] = d + s + l
+[dsL] = d + s + L
+[dsc] = d + s + c
+[sl] = s + l
+[sL] = s + L
+[sc] = s + c
+
+
+usage example:
+
+1.
+String format = "dddd"
+IdGeneratorFormat idGeneratorAlgorithm = new IdGeneratorFormat(format);
+IdGenerator idGenerator = new IdGenerator(idGeneratorAlgorithm);
+System.out.println(idGenerator.generate()); // output example : 1234 or 8013 or 0000 or 0121
+
+2.
+String format = "dl{hello}Lc";
+IdGeneratorFormat idGeneratorAlgorithm = new IdGeneratorFormat(format);
+IdGenerator idGenerator = new IdGenerator(idGeneratorAlgorithm);
+System.out.println(idGenerator.generate()); // output example : 1ahelloIp or 9phelloMM  or 0qhelloCz
+
+3.
+String format = "{-}?{?}d{L}";
+IdGeneratorFormat idGeneratorAlgorithm = new IdGeneratorFormat(format);
+IdGenerator idGenerator = new IdGenerator(idGeneratorAlgorithm);
+System.out.println(idGenerator.generate()); // output example : -5?9L or -G?3L or -8?8L
+
+4.
+String format = "{+}[dL]{+}";
+IdGeneratorFormat idGeneratorAlgorithm = new IdGeneratorFormat(format);
+IdGenerator idGenerator = new IdGenerator(idGeneratorAlgorithm);
+System.out.println(idGenerator.generate()); // output example : +8+ or +A+ or +T+ or +4+
+
+5.
+String format = "{-}s";
+IdGeneratorFormat idGeneratorAlgorithm = new IdGeneratorFormat(format, "ali", "7e3t", "your name", "others");
+IdGenerator idGenerator = new IdGenerator(idGeneratorAlgorithm);
+System.out.println(idGenerator.generate()); // output example : -ali or -7e3t or -your name or -others
+
