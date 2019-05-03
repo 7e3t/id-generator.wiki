@@ -13,21 +13,37 @@ you can learn more about write format below.
 format elements:
 
 d = decimal
+
 l = lowercase letter
+
 L = uppercase letter
+
 c = all letters
+
 s = your strings
+
 ? = all
+
 {some string} = "some string"
+
 [dl] = d + l
+
 [dL] = d + L
+
 [dc] = d + c
+
 [ds] = d + s
+
 [dsl] = d + s + l
+
 [dsL] = d + s + L
+
 [dsc] = d + s + c
+
 [sl] = s + l
+
 [sL] = s + L
+
 [sc] = s + c
 
 
